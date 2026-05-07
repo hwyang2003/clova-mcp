@@ -1,0 +1,16 @@
+services:
+  clova-speech-mcp:
+    build: .
+    ports:
+      - "8005:8005"
+    env_file:
+      - .env
+    volumes:
+      # 강의 오디오 파일을 컨테이너에서 접근할 수 있도록 마운트
+      - /Users/heewon/Desktop/녹음파일:/audio
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
